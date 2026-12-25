@@ -1,0 +1,366 @@
+{
+  "schema_version": "1.0.0",
+  "last_verified": "2026-12-25",
+  "license": "MIT",
+  "device": {
+    "name": "Xiaomi Pad 7 Pro",
+    "model": "24091RPADC",
+    "codename": "muyu",
+    "manufacturer": "Xiaomi",
+    "firmware_baseline": "HyperOS 3 (OS3.0.307.0 verified)"
+  },
+  "soc": {
+    "part_number": "SM8635",
+    "internal_name": "cliffs",
+    "marketing_name": "Snapdragon 8s Gen 3",
+    "arch": "ARMv9.2-A",
+    "cpus": [
+      { "index": 0, "mpidr": "0x000", "core": "Cortex-A520", "cluster": "silver" },
+      { "index": 1, "mpidr": "0x100", "core": "Cortex-A520", "cluster": "silver" },
+      { "index": 2, "mpidr": "0x200", "core": "Cortex-A520", "cluster": "silver" },
+      { "index": 3, "mpidr": "0x300", "core": "Cortex-A720", "cluster": "gold" },
+      { "index": 4, "mpidr": "0x400", "core": "Cortex-A720", "cluster": "gold" },
+      { "index": 5, "mpidr": "0x500", "core": "Cortex-A720", "cluster": "gold" },
+      { "index": 6, "mpidr": "0x600", "core": "Cortex-A720", "cluster": "gold" },
+      { "index": 7, "mpidr": "0x700", "core": "Cortex-X4", "cluster": "gold-plus" }
+    ],
+    "psci": {
+      "version": "1.0",
+      "method": "smc",
+      "osi_mode_verified": true,
+      "cpu_idle_states": [
+        { "name": "silver-rail-power-collapse", "param": "0x40000004", "entry_us": 550, "exit_us": 750, "min_residency_us": 6700 },
+        { "name": "gold-rail-power-collapse", "param": "0x40000004", "entry_us": 550, "exit_us": 1050, "min_residency_us": 7951 },
+        { "name": "gold-plus-rail-power-collapse", "param": "0x40000004", "entry_us": 500, "exit_us": 1350, "min_residency_us": 7480 }
+      ],
+      "cluster_idle_states": [
+        { "name": "cluster-sleep-0", "param": "0x41000044", "entry_us": 750, "exit_us": 2350, "min_residency_us": 9144 },
+        { "name": "cluster-sleep-1", "param": "0x41001344", "entry_us": 1561, "exit_us": 2801, "min_residency_us": 8550 },
+        { "name": "cluster-sleep-2", "param": "0x4100b344", "entry_us": 2800, "exit_us": 4400, "min_residency_us": 10150 }
+      ]
+    }
+  },
+  "memory": {
+    "skus_gb": [8, 12, 16],
+    "handoff_note": "ABL passes the true physical RAM layout via FDT /memory nodes (e.g. 18 regions, 11797 MiB on 12 GB SKU). Never hardcode a single SKU map.",
+    "static_fallback_12gb_example": [
+      { "base": "0x00a1980000", "size": "0x0036680000" },
+      { "base": "0x00e34b0000", "size": "0x001c350000" },
+      { "base": "0x08c0000000", "size": "0x00c0000000" },
+      { "base": "0x0980000000", "size": "0x0180000000" }
+    ],
+    "key_reserved_regions": [
+      { "name": "gunyah_hyp", "base": "0x80000000", "size": "0x00e00000" },
+      { "name": "cpusys_vm", "base": "0x80e00000", "size": "0x00400000" },
+      { "name": "tags", "base": "0x81200000", "size": "0x004e0000" },
+      { "name": "xbl_dtlog", "base": "0x81a00000", "size": "0x00040000" },
+      { "name": "aop_image", "base": "0x81c00000", "size": "0x00060000" },
+      { "name": "aop_cmd_db", "base": "0x81c60000", "size": "0x00020000" },
+      { "name": "aop_config", "base": "0x81c80000", "size": "0x00020000" },
+      { "name": "uefi_log", "base": "0x81ce4000", "size": "0x00010000" },
+      { "name": "smem", "base": "0x81d00000", "size": "0x00200000" },
+      { "name": "mpss", "base": "0x8bc00000", "size": "0x0cd00000" },
+      { "name": "gpu_microcode", "base": "0x9899a000", "size": "0x00002000" },
+      { "name": "video", "base": "0x9899c000", "size": "0x00800000" },
+      { "name": "cvp", "base": "0x9919c000", "size": "0x00700000" },
+      { "name": "cdsp", "base": "0x99900000", "size": "0x01400000" },
+      { "name": "camera", "base": "0x9b300000", "size": "0x00800000" },
+      { "name": "wpss", "base": "0x9bb00000", "size": "0x01900000" },
+      { "name": "adsp_slpi", "base": "0x9d400000", "size": "0x04500000" },
+      { "name": "ramoops", "base": "0xa7000000", "size": "0x00400000" },
+      { "name": "tz_apps", "base": "0xd8800000", "size": "0x093b0000" },
+      { "name": "cont_splash_fb", "base": "0xe3940000", "size": "0x02b00000" }
+    ]
+  },
+  "mmio": {
+    "ipcc": { "base": "0x00406000", "size": "0x001000" },
+    "gpi_dma1": { "base": "0x00800000", "size": "0x060000" },
+    "qupv3_1": { "base": "0x008c0000", "size": "0x002000", "smmu_sid": "0x423" },
+    "gpi_dma0": { "base": "0x00a00000", "size": "0x060000" },
+    "qupv3_0": { "base": "0x00ac0000", "size": "0x002000" },
+    "trng": { "base": "0x010c3000", "size": "0x001000" },
+    "pcie0_parf": { "base": "0x01c00000", "size": "0x003000" },
+    "pcie0_dbi": { "base": "0x60000000", "size": "0x000f1d" },
+    "pcie0_elbi": { "base": "0x60000f20", "size": "0x0000a8" },
+    "pcie0_atu": { "base": "0x60001000", "size": "0x001000" },
+    "pcie0_config": { "base": "0x60100000", "size": "0x100000" },
+    "pcie0_io_window": { "base": "0x60200000", "size": "0x100000" },
+    "pcie0_mem_window": { "base": "0x60300000", "size": "0x3d00000" },
+    "ufs_phy": { "base": "0x01d80000", "size": "0x002000" },
+    "ufs_hc": { "base": "0x01d84000", "size": "0x003000", "gic_spi": 265, "smmu_sid": "0x60", "lanes": 2 },
+    "remoteproc_adsp": { "base": "0x03000000", "size": "0x010000" },
+    "gpu": { "base": "0x03d00000", "size": "0x040000", "cx_mem": "0x03d9e000", "cx_dbgc": "0x03d61000", "gic_spi": 300 },
+    "gmu": { "base": "0x03d6a000", "size": "0x035000" },
+    "adreno_smmu": { "base": "0x03da0000", "size": "0x040000" },
+    "lpass_rxmacro": { "base": "0x06ac0000", "size": "0x001000" },
+    "swr1": { "base": "0x06ad0000", "size": "0x010000" },
+    "lpass_txmacro": { "base": "0x06ae0000", "size": "0x001000" },
+    "swr2": { "base": "0x06d30000", "size": "0x010000" },
+    "lpass_vamacro": { "base": "0x06d44000", "size": "0x001000" },
+    "lpass_tlmm": { "base": "0x06e80000", "size": "0x020000" },
+    "usb_1_dwc3": { "base": "0x0a600000", "size": "0x0fc100", "gic_spi": [133, 130, 131], "smmu_sid": "0x40" },
+    "iris_vpu": { "base": "0x0aa00000", "version": "3.3", "pipes": 2 },
+    "cci0": { "base": "0x0ac15000", "size": "0x001000", "gic_spi": 426 },
+    "camss": { "base": "0x0acb6000" },
+    "mdss": { "base": "0x0ae00000", "size": "0x001000" },
+    "mdss_dsi0": { "base": "0x0ae94000" },
+    "mdss_dsi0_phy": { "base": "0x0ae95000" },
+    "mdss_dsi1": { "base": "0x0ae96000" },
+    "mdss_dsi1_phy": { "base": "0x0ae97000" },
+    "mdss_dp0": { "base": "0x0af54000" },
+    "pdc": { "base": "0x0b220000", "size": "0x010000", "spi_map": "0x174000f0" },
+    "aoss_qmp": { "base": "0x0c300000", "size": "0x000400" },
+    "spmi_arb": {
+      "core": "0x0c400000",
+      "cnfg": "0x0c42d000",
+      "obsrvr": "0x0c440000",
+      "intr": "0x0c4c0000",
+      "chnls": "0x0c500000",
+      "ee": 0,
+      "channel": 0
+    },
+    "tlmm": { "base": "0x0f100000", "size": "0x300000", "gic_spi": 208, "gpio_count": 179, "reserved_ranges": [[8, 4], [56, 5]] },
+    "apps_smmu": { "base": "0x15000000", "size": "0x100000" },
+    "gic_dist": { "base": "0x17100000", "size": "0x010000" },
+    "gic_its": { "base": "0x17140000", "size": "0x020000" },
+    "gic_redist": { "base": "0x17180000" },
+    "qfprom": { "base": "0x221c8000", "size": "0x001000" },
+    "llcc": { "base": "0x25000000", "size": "0x200000" },
+    "remoteproc_cdsp": { "base": "0x32300000", "size": "0x010000" }
+  },
+  "pmic_spmi": {
+    "pmk8550": {
+      "usid": 0,
+      "pon": { "hlos": "0x1300", "pbs": "0x0800", "pwrkey_irq": "0x0/0x13/0x7", "resin_voldown_irq": "0x0/0x13/0x6" },
+      "rtc": { "base": "0x6100", "alarm": "0x6200", "alarm_irq": "0x0/0x62/0x1" },
+      "sdam_reboot": {
+        "base": "0x7100",
+        "offset": "0x48",
+        "size": 1,
+        "bits_shift": 1,
+        "bits_width": 7,
+        "mode_recovery": "0x01",
+        "mode_bootloader": "0x02",
+        "verified": true
+      },
+      "vadc": { "base": ["0x9000", "0x9100"] },
+      "gpios": { "base": "0xb800", "count": 6, "sleep_clk_pin": 3 }
+    },
+    "pmxr2230": {
+      "usid": 1,
+      "gpios": { "base": "0x8800", "count": 12, "volume_up_pin": 6, "volume_up_active": "low" },
+      "key_regulators": {
+        "l15b": { "name": "vreg_l15b_3p3", "consumer": "FPC fingerprint sensor" },
+        "l22b": { "name": "vreg_l22b_3p3", "range_uv": [2704000, 3304000], "consumer": "WN8030 DVDD (soft-start required)" },
+        "l23b": { "name": "vreg_l23b_1p8", "consumer": "WN8030 VDDIO" }
+      }
+    },
+    "pm8550b": {
+      "usid": 7,
+      "eusb2_repeater": { "base": "0xfd00", "tune_usb2_amplitude": "0x0c" }
+    }
+  },
+  "buses": {
+    "i2c0": {
+      "base": "0x00a80000",
+      "wrap": "qupv3_0",
+      "se": 0,
+      "gic_spi": 353,
+      "pins": ["gpio52", "gpio53"],
+      "func": "qup0_se0",
+      "freq_hz": 400000,
+      "devices": [
+        { "addr": "0x0e", "name": "WCD9395 USB-SS SBU mux", "reset_gpio": "tlmm:119 (active-high)" },
+        { "addr": "0x11", "name": "KTZ8866 backlight (primary)" }
+      ]
+    },
+    "i2c3": {
+      "base": "0x00a8c000",
+      "wrap": "qupv3_0",
+      "se": 3,
+      "gic_spi": 356,
+      "pins": ["gpio12", "gpio13"],
+      "func": "qup0_se3",
+      "freq_hz": 400000,
+      "devices": [
+        {
+          "addr": "0x4c",
+          "name": "Nanosic WN8030 magnetic keyboard/touchpad MCU",
+          "irq_gpio": "tlmm:116 (edge-rising)",
+          "reset_gpio": "tlmm:127 (active-low)",
+          "sleep_gpio": "tlmm:98 (active-low)",
+          "status_gpio": "tlmm:128 (active-high)"
+        }
+      ]
+    },
+    "spi4": {
+      "base": "0x00a90000",
+      "wrap": "qupv3_0",
+      "se": 4,
+      "gic_spi": 357,
+      "pins": ["gpio16", "gpio17", "gpio18", "gpio19"],
+      "func": "qup0_se4",
+      "devices": [
+        {
+          "cs": 0,
+          "name": "Novatek NT36532 TDDI touchscreen + Focus Pen P81c digitizer",
+          "max_freq_hz": 19200000,
+          "irq_gpio": "tlmm:54 (edge-rising)",
+          "lcd_id_gpio": "tlmm:26 (0=Tianma, 1=CSOT)"
+        }
+      ]
+    },
+    "i2c8": {
+      "base": "0x00880000",
+      "wrap": "qupv3_1",
+      "se": 0,
+      "gic_spi": 373,
+      "pins": ["gpio0", "gpio1"],
+      "func": "qup1_se0",
+      "freq_hz": 400000,
+      "devices": [
+        {
+          "addr": "0x10",
+          "name": "OmniVision OV32D40 32MP front camera",
+          "mclk": "CAM_CC_MCLK4_CLK (19.2 MHz, gpio68)",
+          "reset_gpio": "tlmm:3 (active-low)",
+          "csi_lanes": 4,
+          "link_freq_hz": 842400000,
+          "rotation": 270
+        }
+      ]
+    },
+    "uart10": {
+      "base": "0x00888000",
+      "wrap": "qupv3_1",
+      "se": 2,
+      "gic_spi": 584,
+      "pins": ["gpio42", "gpio43", "gpio40", "gpio41"],
+      "func": "qup1_se2",
+      "devices": [
+        { "name": "WCN7850 Bluetooth HCI", "max_baud": 3200000, "bt_en_gpio": "tlmm:156 (active-high)" }
+      ]
+    },
+    "i2c11": {
+      "base": "0x0088c000",
+      "wrap": "qupv3_1",
+      "se": 3,
+      "gic_spi": 585,
+      "pins": ["gpio44", "gpio45"],
+      "func": "qup1_se3",
+      "freq_hz": 400000,
+      "devices": [
+        { "addr": "0x34", "name": "AW88261 SpkrTopLeft (ch0)", "reset_gpio": "tlmm:30 (active-high)" },
+        { "addr": "0x35", "name": "AW88261 SpkrBotLeft (ch1)", "reset_gpio": "tlmm:149 (active-high)" },
+        { "addr": "0x36", "name": "AW88261 SpkrTopRight (ch2)", "reset_gpio": "tlmm:123 (active-high)" },
+        { "addr": "0x37", "name": "AW88261 SpkrBotRight (ch3)", "reset_gpio": "tlmm:124 (active-high)" }
+      ]
+    },
+    "i2c12": {
+      "base": "0x00890000",
+      "wrap": "qupv3_1",
+      "se": 4,
+      "gic_spi": 586,
+      "pins": ["gpio176", "gpio177"],
+      "func": "qup1_se4",
+      "freq_hz": 400000,
+      "devices": [
+        { "addr": "0x11", "name": "KTZ8866 backlight (secondary)" }
+      ]
+    },
+    "cci0_i2c1": {
+      "base": "0x0ac15000",
+      "pins": ["gpio72", "gpio73"],
+      "func": "cci_i2c_sda1/scl1",
+      "freq_hz": 400000,
+      "devices": [
+        {
+          "addr": "0x10",
+          "name": "Samsung S5KJN1 50MP rear camera",
+          "mclk": "CAM_CC_MCLK0_CLK (24 MHz, gpio64)",
+          "reset_gpio": "tlmm:14 (active-low)",
+          "csi_lanes": 4,
+          "link_freq_hz": 700000000,
+          "rotation": 90
+        }
+      ]
+    }
+  },
+  "gpios": {
+    "tlmm": [
+      { "pin": 2, "signal": "disp0_reset_n", "active": "low" },
+      { "pin": 3, "signal": "cam_front_rst", "active": "low" },
+      { "pin": 14, "signal": "cam_wide_rst", "active": "low" },
+      { "pin": 26, "signal": "lcd_id (0=Tianma, 1=CSOT)", "active": "high" },
+      { "pin": 29, "signal": "usb_c_orientation", "active": "high" },
+      { "pin": 30, "signal": "spkr_top_left_rst", "active": "high" },
+      { "pin": 33, "signal": "pcie0_perst_n", "active": "low" },
+      { "pin": 35, "signal": "wlan_enable", "active": "high" },
+      { "pin": 54, "signal": "touch_int", "trigger": "edge-rising" },
+      { "pin": 81, "signal": "pcie0_wake_n", "active": "low" },
+      { "pin": 98, "signal": "wn8030_sleep", "active": "low" },
+      { "pin": 99, "signal": "lid_hall (SW_LID)", "active": "low" },
+      { "pin": 100, "signal": "tablet_hall (SW_TABLET_MODE)", "active": "low" },
+      { "pin": 116, "signal": "wn8030_irq", "trigger": "edge-rising" },
+      { "pin": 118, "signal": "pcie0_clk_req_n", "func": "pcie0_clk_req_n" },
+      { "pin": 119, "signal": "wcd_usbss_rst", "active": "high" },
+      { "pin": 123, "signal": "spkr_top_right_rst", "active": "high" },
+      { "pin": 124, "signal": "spkr_bot_right_rst", "active": "high" },
+      { "pin": 127, "signal": "wn8030_reset", "active": "low" },
+      { "pin": 128, "signal": "wn8030_status", "active": "high" },
+      { "pin": 149, "signal": "spkr_bot_left_rst", "active": "high" },
+      { "pin": 156, "signal": "bt_enable", "active": "high" },
+      { "pin": 178, "signal": "ufs_reset_n", "active": "low" }
+    ],
+    "lpass_tlmm": [
+      { "pin": 12, "signal": "wcd9395_reset_n", "active": "low" }
+    ],
+    "pmxr2230": [
+      { "pin": 6, "signal": "volume_up_n", "active": "low" }
+    ]
+  },
+  "display": {
+    "controller": "Dual-DSI (DSI0 0x0ae94000 + DSI1 0x0ae96000) with DSC 1.1",
+    "width": 3200,
+    "height": 2136,
+    "stride_bytes": 12800,
+    "simplefb_base": "0xe3940000",
+    "simplefb_size": "0x02b00000",
+    "simplefb_format": "a8r8g8b8",
+    "panel_vendors": [
+      { "id_gpio_26": 0, "vendor": "Tianma", "touch_fw": "novatek_nt36532_o81_fw_tm.bin" },
+      { "id_gpio_26": 1, "vendor": "CSOT", "touch_fw": "novatek_nt36532_o81_fw_csot.bin" }
+    ],
+    "backlights": "Dual Kinetic KTZ8866 (i2c0@0x11 and i2c12@0x11); extinguish both before panel blank/shutdown"
+  },
+  "gpu": {
+    "name": "Adreno 735",
+    "chip_id": "0x43030b00",
+    "generation_note": "Behaves as A740 Gen2 (requires A740 hwcg/UBWC behavior, not A750 merged-UFC bits)"
+  },
+  "connectivity": {
+    "wifi": {
+      "chip": "Qualcomm WCN7850 (hw2.0)",
+      "pci_id": "17cb:1107",
+      "lanes_dt": 2,
+      "aspm_l1_substates": ["L1.1", "L1.2"],
+      "wowlan_capabilities": ["disconnect", "magic_packet", "pattern_match (22 max, 1-134B, offset<=114B)", "gtk_rekey", "net_detect"],
+      "rx_decap_mode": "NATIVE_WIFI (802.3 pattern offset >= 12 maps to +18 in 802.11)"
+    },
+    "bluetooth": {
+      "chip": "WCN7850 HCI over QUPv3_1 SE2 UART (0x00888000, max 3.2 Mbps)"
+    }
+  },
+  "power_and_sleep": {
+    "xiaomi_pmic_glink_oem_opcodes": {
+      "get": "0x50",
+      "set": "0x51",
+      "properties": ["pen_soc", "tx_vout", "tx_iout", "reverse_chg_state", "reverse_chg_mode", "pen_hall3", "pen_hall4", "pen_place_err"],
+      "verified_note": "Qi TX outputs ~6063 mV / ~162 mA when charging; pen_hall3=0 attached, 1 detached; magnetic case can report attached with power_mw=0"
+    },
+    "sleep_notes": {
+      "s2idle_wowlan": "PSCI OSI cluster-sleep-2 + cx/pcie_0_gdsc enter cleanly; WCN7850 TCP-22 SYN pattern wake ~850 ms on raw s2idle with zero false wakes",
+      "deep_sleep_adsp_heartbeat": "PMIC glink / ADSP wakes system every ~480s (8 min and multiples) in deep sleep regardless of WoWLAN changes"
+    }
+  }
+}

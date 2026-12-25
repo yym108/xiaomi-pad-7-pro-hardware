@@ -1,0 +1,23 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# Local dumps / firmware (never commit proprietary blobs or personal logs)
+*.bin
+*.img
+*.mbn
+*.tlv
+*.dtb
+*.log
+*.local.*
