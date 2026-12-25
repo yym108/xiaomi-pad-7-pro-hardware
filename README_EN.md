@@ -19,6 +19,7 @@ Contains hardware parameters, protocol documentation, and structured JSON data o
 
 ## Documentation Index
 
+- Bring-up status checklist: [`CHECKLIST.md`](CHECKLIST.md)
 - Machine-readable database: [`data/muyu-hardware.json`](data/muyu-hardware.json)
 1. [`docs/01-soc-memory-boot.md`](docs/01-soc-memory-boot.md) — SoC, CPU/PSCI OSI, reserved memory, SimpleFB & ABL handoff
 2. [`docs/02-mmio-buses-gpios.md`](docs/02-mmio-buses-gpios.md) — Core MMIO, GIC/SMMU, QUPv3 buses & TLMM pinmux map

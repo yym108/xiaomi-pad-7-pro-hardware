@@ -40,6 +40,9 @@
 
 ## 文档与数据索引
 
+### 进度对照表
+- [`CHECKLIST.md`](CHECKLIST.md) — 底层硬件规格与 Linux 验证进度对照表
+
 ### 机器可读数据
 - [`data/muyu-hardware.json`](data/muyu-hardware.json) — 完整结构化硬件规格（MMIO、保留内存、PMIC/SPMI、GPIO/Pinmux、总线外设、显示/影像/无线/电源）
 
