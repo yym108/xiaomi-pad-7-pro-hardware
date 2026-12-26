@@ -2,7 +2,7 @@
 
 [English](README_EN.md)
 
-本仓库整理并记录小米平板 7 Pro（代号 `muyu`，型号 `24091RPADC`，高通 SM8635 / 骁龙 8s Gen 3）实机验证过的板级硬件规格，包括内存布局、核心 MMIO、中断与 SMMU、QUPv3/CCI 总线、GPIO/Pinmux、显示/触控/外设拓扑、PMIC/SDAM 重启寄存器及电池无线反充协议。
+本仓库整理并记录小米平板 7 Pro（代号 `muyu`，型号 `24091RPADC`，高通 SM8635 / 骁龙 8s Gen 3）实机验证过的板级硬件规格，包括内存布局、核心 MMIO、中断与 SMMU、QUPv3/CCI 总线、GPIO/Pinmux、显示/触控/外设拓扑、PMIC/SDAM 重启寄存器、67W 快充旁路供电及电池无线反充协议。
 
 仓库仅收录硬件参数、协议说明与结构化 JSON 数据，不包含内核驱动源码、闭源固件或个人设备标识。
 
@@ -13,7 +13,7 @@
 | 范围 | 许可证 |
 |---|---|
 | `data/`（JSON 硬件表及 schema） | [MIT License](LICENSE-MIT) |
-| `README*.md`、`docs/*.md` | [CC BY 4.0](LICENSE-CC-BY-4.0) |
+| `README*.md`、`CHECKLIST.md`、`docs/*.md` | [CC BY 4.0](LICENSE-CC-BY-4.0) |
 
 ---
 
@@ -52,4 +52,4 @@
 3. [`docs/03-display-touch-stylus.md`](docs/03-display-touch-stylus.md) — Dual-DSI 屏幕双供检测、双 KTZ8866 背光、NT36532 触控与焦点手写笔
 4. [`docs/04-peripherals-connectivity.md`](docs/04-peripherals-connectivity.md) — UFS、PCIe0/WCN7850、USB-C/DP Alt-Mode、WN8030 键盘、霍尔与指纹
 5. [`docs/05-audio-camera-media.md`](docs/05-audio-camera-media.md) — 四扬声器 AW88261、WCD9395、前后摄像头与 Iris 3.3 / Adreno 735
-6. [`docs/06-power-pmic-reboot.md`](docs/06-power-pmic-reboot.md) — SPMI/PMIC、SDAM 重启模式、电池/无线反充协议与休眠特性
+6. [`docs/06-power-pmic-reboot.md`](docs/06-power-pmic-reboot.md) — SPMI/PMIC、SDAM 重启模式、67W 快充旁路供电、无线反充协议与休眠特性

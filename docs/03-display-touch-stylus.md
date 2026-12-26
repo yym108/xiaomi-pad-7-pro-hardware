@@ -29,6 +29,7 @@
 - 中断引脚：`tlmm` GPIO `54`（`EDGE_RISING`）。
 - 厂商区分：`tlmm` GPIO `26`（读取一次后释放，避免与面板驱动争抢共享 GPIO）。
 - DPMS/息屏恢复后需重载 TDDI 固件并同步恢复手写笔模式。
+- **LPWG 息屏保电实测**：在 `nt36532_unprepare()` 仅执行 MIPI DCS `0x28`（Display OFF）+ `0x10`（Sleep IN）且跳过 `reset_gpio` 与 `vddio` 断电时，TDDI 芯片与 SRAM 保持存活（`0x11c478` 固件校验头可读），向 `0x11c450` 下发 `0x13` / `13 01` 均被固件消费清零，但 `novatek_nt36532_o81_fw_tm.bin`（THP 固件）启用双击手势中断的具体子命令尚未完全查明。
 
 ## 4. 小米焦点触控笔（Focus Pen / P81c）
 

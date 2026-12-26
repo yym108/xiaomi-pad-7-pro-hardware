@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "last_verified": "2026-12-25",
+  "last_verified": "2026-12-26",
   "license": "MIT",
   "device": {
     "name": "Xiaomi Pad 7 Pro",
@@ -85,7 +85,7 @@
     "pcie0_atu": { "base": "0x60001000", "size": "0x001000" },
     "pcie0_config": { "base": "0x60100000", "size": "0x100000" },
     "pcie0_io_window": { "base": "0x60200000", "size": "0x100000" },
-    "pcie0_mem_window": { "base": "0x60300000", "size": "0x3d00000" },
+    "pcie0_mem_window": { "base": "0x60300000", "size": "0x03d00000" },
     "ufs_phy": { "base": "0x01d80000", "size": "0x002000" },
     "ufs_hc": { "base": "0x01d84000", "size": "0x003000", "gic_spi": 265, "smmu_sid": "0x60", "lanes": 2 },
     "remoteproc_adsp": { "base": "0x03000000", "size": "0x010000" },
@@ -153,6 +153,12 @@
         "l15b": { "name": "vreg_l15b_3p3", "consumer": "FPC fingerprint sensor" },
         "l22b": { "name": "vreg_l22b_3p3", "range_uv": [2704000, 3304000], "consumer": "WN8030 DVDD (soft-start required)" },
         "l23b": { "name": "vreg_l23b_1p8", "consumer": "WN8030 VDDIO" }
+      }
+    },
+    "pmr735a": {
+      "usid": 4,
+      "key_regulators": {
+        "l7": { "name": "pmr735a_l7", "voltage_uv": 3300000, "current_ua": 60000, "consumer": "FM19511 NFC NTAG" }
       }
     },
     "pm8550b": {
@@ -265,11 +271,19 @@
       "func": "qup1_se4",
       "freq_hz": 400000,
       "devices": [
-        { "addr": "0x11", "name": "KTZ8866 backlight (secondary)" }
+        { "addr": "0x11", "name": "KTZ8866 backlight (secondary)" },
+        {
+          "addr": "0x57",
+          "name": "Fudan Micro FM19511 NFC NTAG (dual-interface tag, tap-to-share)",
+          "irq_gpio": "tlmm:170 (pull-up, DT flags=0x00)",
+          "vdd_supply": "pmr735a_l7 (USID 4, 3300000 uV, 60000 uA)",
+          "stock_module": "fm_ntag_i2c"
+        }
       ]
     },
     "cci0_i2c1": {
       "base": "0x0ac15000",
+      "gic_spi": 426,
       "pins": ["gpio72", "gpio73"],
       "func": "cci_i2c_sda1/scl1",
       "freq_hz": 400000,
@@ -292,7 +306,7 @@
       { "pin": 3, "signal": "cam_front_rst", "active": "low" },
       { "pin": 14, "signal": "cam_wide_rst", "active": "low" },
       { "pin": 26, "signal": "lcd_id (0=Tianma, 1=CSOT)", "active": "high" },
-      { "pin": 29, "signal": "usb_c_orientation", "active": "high" },
+      { "pin": 29, "signal": "usb_c_orientation", "active": "high", "note": "Stock FDT also references gpio122 for orientation; pending verification with DP0" },
       { "pin": 30, "signal": "spkr_top_left_rst", "active": "high" },
       { "pin": 33, "signal": "pcie0_perst_n", "active": "low" },
       { "pin": 35, "signal": "wlan_enable", "active": "high" },
@@ -301,7 +315,7 @@
       { "pin": 98, "signal": "wn8030_sleep", "active": "low" },
       { "pin": 99, "signal": "lid_hall (SW_LID)", "active": "low" },
       { "pin": 100, "signal": "tablet_hall (SW_TABLET_MODE)", "active": "low" },
-      { "pin": 116, "signal": "wn8030_irq", "trigger": "edge-rising" },
+      { "pin": 116, "signal": "wn8030_irq", "trigger": "edge-rising", "wakeup_source": true },
       { "pin": 118, "signal": "pcie0_clk_req_n", "func": "pcie0_clk_req_n" },
       { "pin": 119, "signal": "wcd_usbss_rst", "active": "high" },
       { "pin": 123, "signal": "spkr_top_right_rst", "active": "high" },
@@ -310,6 +324,7 @@
       { "pin": 128, "signal": "wn8030_status", "active": "high" },
       { "pin": 149, "signal": "spkr_bot_left_rst", "active": "high" },
       { "pin": 156, "signal": "bt_enable", "active": "high" },
+      { "pin": 170, "signal": "ntag_irq (FM19511)", "trigger": "pull-up (DT flags=0x00, driver-configured)" },
       { "pin": 178, "signal": "ufs_reset_n", "active": "low" }
     ],
     "lpass_tlmm": [
@@ -323,6 +338,7 @@
     "controller": "Dual-DSI (DSI0 0x0ae94000 + DSI1 0x0ae96000) with DSC 1.1",
     "width": 3200,
     "height": 2136,
+    "refresh_hz": 120,
     "stride_bytes": 12800,
     "simplefb_base": "0xe3940000",
     "simplefb_size": "0x02b00000",
@@ -331,7 +347,12 @@
       { "id_gpio_26": 0, "vendor": "Tianma", "touch_fw": "novatek_nt36532_o81_fw_tm.bin" },
       { "id_gpio_26": 1, "vendor": "CSOT", "touch_fw": "novatek_nt36532_o81_fw_csot.bin" }
     ],
-    "backlights": "Dual Kinetic KTZ8866 (i2c0@0x11 and i2c12@0x11); extinguish both before panel blank/shutdown"
+    "backlights": "Dual Kinetic KTZ8866 (i2c0@0x11 and i2c12@0x11); extinguish both before panel blank/shutdown",
+    "dp0_alt_mode": {
+      "controller": "mdss_dp0 (0x0af54000)",
+      "status": "link_issue_paused",
+      "note": "HBR2 (5.4 Gbps x 4 lane) fails LT2 on lanes 2/3 (DPCD 0x00202: 77 11) or drops ~417 ms after mainlink READY; stock FDT diffs noted: vreg_l3b_0p9 912 mV (vs 880 mV) and orientation-gpios gpio122 (vs gpio29); 2-lane / HBR 2.7 Gbps pending"
+    }
   },
   "gpu": {
     "name": "Adreno 735",
@@ -343,23 +364,60 @@
       "chip": "Qualcomm WCN7850 (hw2.0)",
       "pci_id": "17cb:1107",
       "lanes_dt": 2,
+      "smmu_sids": { "root_port": "0x1400", "endpoint": "0x1401" },
       "aspm_l1_substates": ["L1.1", "L1.2"],
       "wowlan_capabilities": ["disconnect", "magic_packet", "pattern_match (22 max, 1-134B, offset<=114B)", "gtk_rekey", "net_detect"],
       "rx_decap_mode": "NATIVE_WIFI (802.3 pattern offset >= 12 maps to +18 in 802.11)"
     },
     "bluetooth": {
-      "chip": "WCN7850 HCI over QUPv3_1 SE2 UART (0x00888000, max 3.2 Mbps)"
+      "chip": "WCN7850 HCI over QUPv3_1 SE2 UART (0x00888000, max 3.2 Mbps)",
+      "focus_pen_ble_note": "Focus Pen requests 95-105 ms LE interval (0x004c..0x0054); set BlueZ [LE] MaxConnectionInterval >= 84 (e.g. 88 = 110 ms) to avoid 1.02s 0x1e rejection loop"
+    },
+    "usb_c_otg": {
+      "hs_otg_verified": true,
+      "binding": "pmic-glink/connector@0/ports/port@0 <-> usb_1/port with dr_mode='otg', usb-role-switch, CONFIG_USB_DWC3_DUAL_ROLE=y",
+      "ss_otg_verified": false
     }
   },
   "power_and_sleep": {
     "xiaomi_pmic_glink_oem_opcodes": {
       "get": "0x50",
       "set": "0x51",
-      "properties": ["pen_soc", "tx_vout", "tx_iout", "reverse_chg_state", "reverse_chg_mode", "pen_hall3", "pen_hall4", "pen_place_err"],
-      "verified_note": "Qi TX outputs ~6063 mV / ~162 mA when charging; pen_hall3=0 attached, 1 detached; magnetic case can report attached with power_mw=0"
+      "properties": [
+        { "name": "authentic", "id": "0x04" },
+        { "name": "verify_process", "id": "0x13" },
+        { "name": "vdm_cmd_verified", "id": "0x19" },
+        { "name": "pd_verified", "id": "0x1f" },
+        { "name": "input_suspend", "id": "0x35" },
+        { "name": "fastchg_mode", "id": "0x36" },
+        { "name": "night_charging", "id": "0x37" },
+        { "name": "apdo_max", "id": "0x3b" },
+        { "name": "power_max", "id": "0x3c" },
+        { "name": "reverse_chg_mode", "id": "0x47" },
+        { "name": "reverse_chg_state", "id": "0x48" },
+        { "name": "tx_iout", "id": "0x61" },
+        { "name": "tx_vout", "id": "0x62" },
+        { "name": "pen_soc", "id": "0x63" },
+        { "name": "pen_hall3", "id": "0x64" },
+        { "name": "pen_hall4", "id": "0x65" },
+        { "name": "pen_place_err", "id": "0x66" }
+      ],
+      "verified_note": "Qi TX outputs ~6063 mV / ~162 mA when charging; pen_hall3=0 attached, 1 detached; magnetic case can report attached with power_mw=0; power_max (0x3c) reports 67 on 67W PD_PPS"
+    },
+    "bypass_charging": {
+      "verified": true,
+      "method": "Write 15 to BATT_CHG_CTRL_LIM (pmic_glink thermal_level=15) while keeping charge_control_end_threshold=100 and input_suspend=0",
+      "behavior": "Exits 2:1 charge pump and sets FCC=0; PMIC buck (9V/3A = 27W headroom) powers Vsys directly. Verified under 67W PD_PPS 4-core CPU load: USB input scales 3.61W -> 10.32W -> 3.31W while battery current stays -90..-137 mA. Write 0 to restore 67W fast charging.",
+      "pitfalls": {
+        "bc_chg_ctrl_limit_en_0x48": "Stops charging under PD_PPS but throttles buck to ~69-153 mA so battery discharges at -500..-693 mA down to start_threshold; do not combine with thermal_level=15",
+        "input_suspend_0x35": "Cuts VBUS (usb.online=0), 100% battery discharge; not bypass charging",
+        "night_charging_0x37": "Accepted by ADSP (0/1) but does not stop charging at 69% SOC"
+      }
     },
     "sleep_notes": {
       "s2idle_wowlan": "PSCI OSI cluster-sleep-2 + cx/pcie_0_gdsc enter cleanly; WCN7850 TCP-22 SYN pattern wake ~850 ms on raw s2idle with zero false wakes",
+      "s2idle_wn8030_kbd_wake": "Verified with sleep_gpio=1 (asserted / physical low on active-low tlmm:98) and wakeup IRQ enabled on tlmm:116 (wn8030_irq); leaving sleep_gpio deasserted causes a ~150-220 ms self-wake; drain backlight ACK (~60 ms) and suppress/release wake-key HID report during resume window",
+      "nt36532_lpwg": "Keeping vddio enabled and reset_gpio deasserted across nt36532_unprepare() (after MIPI DCS 0x28/0x10) preserves TDDI SRAM (0x11c478 alive) and consumes 0x13 / 13 01 at 0x11c450, but THP double-tap enable sub-command remains TBD",
       "deep_sleep_adsp_heartbeat": "PMIC glink / ADSP wakes system every ~480s (8 min and multiples) in deep sleep regardless of WoWLAN changes"
     }
   }

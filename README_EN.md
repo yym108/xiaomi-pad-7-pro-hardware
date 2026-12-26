@@ -2,7 +2,7 @@
 
 [中文](README.md)
 
-Verified board-level hardware specifications for the **Xiaomi Pad 7 Pro** (codename `muyu`, model `24091RPADC`, Qualcomm SM8635 / Snapdragon 8s Gen 3), covering memory layout, core MMIO, interrupts and SMMU, QUPv3/CCI buses, GPIO/pinmux tables, display/touch/peripheral wiring, PMIC/SDAM reboot registers, and wireless pen charging protocol notes.
+Verified board-level hardware specifications for the **Xiaomi Pad 7 Pro** (codename `muyu`, model `24091RPADC`, Qualcomm SM8635 / Snapdragon 8s Gen 3), covering memory layout, core MMIO, interrupts and SMMU, QUPv3/CCI buses, GPIO/pinmux tables, display/touch/peripheral wiring, PMIC/SDAM reboot registers, 67W PD_PPS bypass charging, and wireless pen charging protocol notes.
 
 Contains hardware parameters, protocol documentation, and structured JSON data only — no kernel driver source code, firmware blobs, or personal device identifiers.
 
@@ -13,7 +13,7 @@ Contains hardware parameters, protocol documentation, and structured JSON data o
 | Scope | License |
 |---|---|
 | `data/` (machine-readable JSON tables & schemas) | [MIT License](LICENSE-MIT) |
-| `README*.md`, `docs/*.md` | [CC BY 4.0](LICENSE-CC-BY-4.0) |
+| `README*.md`, `CHECKLIST.md`, `docs/*.md` | [CC BY 4.0](LICENSE-CC-BY-4.0) |
 
 ---
 
@@ -26,4 +26,4 @@ Contains hardware parameters, protocol documentation, and structured JSON data o
 3. [`docs/03-display-touch-stylus.md`](docs/03-display-touch-stylus.md) — Dual-DSI vendor detection, dual KTZ8866 backlights, NT36532 & Focus Pen
 4. [`docs/04-peripherals-connectivity.md`](docs/04-peripherals-connectivity.md) — UFS, PCIe0/WCN7850, USB-C/DP Alt-Mode, WN8030 keyboard, Hall sensors & fingerprint
 5. [`docs/05-audio-camera-media.md`](docs/05-audio-camera-media.md) — Quad AW88261, WCD9395, rear/front cameras, Iris 3.3 & Adreno 735
-6. [`docs/06-power-pmic-reboot.md`](docs/06-power-pmic-reboot.md) — SPMI/PMIC, SDAM reboot reasons, battery/wireless pen TX & sleep behavior
+6. [`docs/06-power-pmic-reboot.md`](docs/06-power-pmic-reboot.md) — SPMI/PMIC, SDAM reboot reasons, 67W PD_PPS bypass charging, wireless pen TX & sleep behavior
