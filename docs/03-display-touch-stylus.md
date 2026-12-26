@@ -29,7 +29,16 @@
 - 中断引脚：`tlmm` GPIO `54`（`EDGE_RISING`）。
 - 厂商区分：`tlmm` GPIO `26`（读取一次后释放，避免与面板驱动争抢共享 GPIO）。
 - DPMS/息屏恢复后需重载 TDDI 固件并同步恢复手写笔模式。
-- **LPWG 息屏保电实测**：在 `nt36532_unprepare()` 仅执行 MIPI DCS `0x28`（Display OFF）+ `0x10`（Sleep IN）且跳过 `reset_gpio` 与 `vddio` 断电时，TDDI 芯片与 SRAM 保持存活（`0x11c478` 固件校验头可读），向 `0x11c450` 下发 `0x13` / `13 01` 均被固件消费清零，但 `novatek_nt36532_o81_fw_tm.bin`（THP 固件）启用双击手势中断的具体子命令尚未完全查明。
+- **LPWG 低功耗双击亮屏协议（已实机验证，DPMS 与完整 `s2idle` 均通过）**：
+  - 面板 `nt36532_unprepare()` 仅执行 MIPI DCS `0x28`（Display OFF）+ `0x10`（Sleep IN），**跳过 `reset_gpio` 拉低与逻辑供电断电**以保持 TDDI 芯片与 SRAM 存活。
+  - **必须在 `nt36532_off()` 之前**（`panel_unpreparing` 阶段）先静默触控中断，再向主机命令寄存器 `0x11c450` 依次执行小米 `o81`/`o82` THP 4 步序列：
+    1. `{ 0xbf, 0x11, 0x00, 0x01, 0x00 }`（轮询 `0x11c450 == 0` 确认 ACK，使能双击手势）
+    2. `{ 0xbf, 0x1b, 0x00, 0x00, 0x00 }`（轮询 `0x11c450 == 0` 确认 ACK，禁用单击手势防误唤醒）
+    3. `{ 0x7b, 0x00 }`（等待 `35 ms`，关闭主动手写笔扫描）
+    4. `{ 0x13 }`（等待 `35 ms`，进入 LPWG 手势监听模式）
+  - 开启 `tlmm` GPIO `54` 唤醒中断（`enable_irq_wake`）；进入系统 `s2idle` 前需在 SPI 从设备 `pm.suspend` 中 `disable_irq`（保持 wake 属性），待父控制器 `spi4` 恢复后于 `pm.resume` 中 `enable_irq`，避免早于 SPI 控制器恢复读取触发 `-ESHUTDOWN`。
+  - 双击触发后从 `0x11c400` 读取 **65 字节**事件包，校验 8 位累加和 `sum & 0xff == 0`，解码 `id = ev[0] >> 3; if (id == 30 && ev[1] == 1) id = ev[2];`，双击固定为 **`id == 15`**（首部 `7f 01 0f ff ...`），单击不产生中断。
+  - **Wayland 桌面点亮说明**：若用户态对主触控设备持有 `EVIOCGRAB`，需单独注册未被抓取的唤醒 `input_dev`；KDE KWin 6 的 `DpmsInputEventFilter` 会忽略 `KEY_WAKEUP`，需搭配上报无副作用修饰键（如 `KEY_LEFTSHIFT`）以在纯 DPMS 息屏态直接点亮屏幕。
 
 ## 4. 小米焦点触控笔（Focus Pen / P81c）
 

@@ -310,7 +310,7 @@
       { "pin": 30, "signal": "spkr_top_left_rst", "active": "high" },
       { "pin": 33, "signal": "pcie0_perst_n", "active": "low" },
       { "pin": 35, "signal": "wlan_enable", "active": "high" },
-      { "pin": 54, "signal": "touch_int", "trigger": "edge-rising" },
+      { "pin": 54, "signal": "touch_int", "trigger": "edge-rising", "wakeup_source": true },
       { "pin": 81, "signal": "pcie0_wake_n", "active": "low" },
       { "pin": 98, "signal": "wn8030_sleep", "active": "low" },
       { "pin": 99, "signal": "lid_hall (SW_LID)", "active": "low" },
@@ -417,7 +417,7 @@
     "sleep_notes": {
       "s2idle_wowlan": "PSCI OSI cluster-sleep-2 + cx/pcie_0_gdsc enter cleanly; WCN7850 TCP-22 SYN pattern wake ~850 ms on raw s2idle with zero false wakes",
       "s2idle_wn8030_kbd_wake": "Verified with sleep_gpio=1 (asserted / physical low on active-low tlmm:98) and wakeup IRQ enabled on tlmm:116 (wn8030_irq); leaving sleep_gpio deasserted causes a ~150-220 ms self-wake; drain backlight ACK (~60 ms) and suppress/release wake-key HID report during resume window",
-      "nt36532_lpwg": "Keeping vddio enabled and reset_gpio deasserted across nt36532_unprepare() (after MIPI DCS 0x28/0x10) preserves TDDI SRAM (0x11c478 alive) and consumes 0x13 / 13 01 at 0x11c450, but THP double-tap enable sub-command remains TBD",
+      "nt36532_lpwg": "Verified on both DPMS screen-off and full s2idle: keep panel vddio enabled and reset_gpio deasserted across nt36532_unprepare() (MIPI DCS 0x28/0x10 only); before nt36532_off(), quiesce IRQ and send Xiaomi o81/o82 THP 4-step sequence to 0x11c450 (0xbf 0x11 0x00 0x01 0x00 ACK, 0xbf 0x1b 0x00 0x00 0x00 ACK, 0x7b 0x00, 0x13) + enable_irq_wake on tlmm:54 (disable_irq in SPI client pm.suspend and re-enable in pm.resume to avoid reading SPI before spi4 resumes); double-tap produces 65-byte packet at 0x11c400 with 8-bit sum==0 and id==15 (7f 01 0f ff ...), single-tap silent; emit KEY_WAKEUP + KEY_LEFTSHIFT on an ungrabbed input_dev to wake KDE KWin 6 DPMS",
       "deep_sleep_adsp_heartbeat": "PMIC glink / ADSP wakes system every ~480s (8 min and multiples) in deep sleep regardless of WoWLAN changes"
     }
   }
